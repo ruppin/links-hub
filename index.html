@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Links Hub</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar" role="banner">
+    <div class="topbar-inner container">
+      <h1 class="brand">Links Hub</h1>
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="Search links, tags, url, notes — press / to focus" aria-label="Search links" />
+        <select id="tagFilter" aria-label="Filter by tag"><option value="">All tags</option></select>
+        <select id="sortSelect" aria-label="Sort links">
+          <option value="order">Custom order</option>
+          <option value="recent">Recently added</option>
+          <option value="alpha">Alphabetical</option>
+        </select>
+      </div>
+      <div class="top-actions">
+        <button id="importBtn" title="Import JSON">Import</button>
+        <button id="exportBtn" title="Export JSON">Export</button>
+        <button id="newLinkBtn" title="New link (n)">+ New</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container layout" role="main">
+    <aside class="sidebar" role="navigation" aria-label="Categories">
+      <div class="cats-head">
+        <h2>Categories</h2>
+        <div class="cat-controls">
+          <button id="addCatBtn" title="Add category (c)">+ Category</button>
+        </div>
+      </div>
+      <ul id="categoriesList" class="categories" role="list"></ul>
+
+      <div class="import-panel" id="importPanel" hidden>
+        <h3>Import / Paste JSON</h3>
+        <textarea id="importText" placeholder='Paste JSON here or choose file to upload' rows="6"></textarea>
+        <input id="importFile" type="file" accept="application/json" />
+        <div class="row">
+          <button id="applyImport">Apply Import</button>
+          <button id="cancelImport">Cancel</button>
+        </div>
+      </div>
+    </aside>
+
+    <section class="content" aria-live="polite">
+      <div id="linksContainer" class="links-grid" role="region" aria-label="Links list"></div>
+      <div id="emptyState" class="empty">No links yet — add one with + New</div>
+    </section>
+
+    <!-- Right quick links column (always visible) -->
+    <aside class="quick-panel" role="complementary" aria-label="Quick Links">
+      <h3 class="small">Quick Links</h3>
+      <div id="quickLinksContainer" class="quick-list" role="region" aria-label="Quick links"></div>
+    </aside>
+  </main>
+
+  <!-- Modals and Toast -->
+  <div id="modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-content" role="document">
+      <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+      <form id="linkForm">
+        <h3 id="modalTitle">New Link</h3>
+        <label>Title<input name="title" required /></label>
+        <label>URL<input name="url" type="url" required placeholder="https://example.com" /></label>
+        <label>Category
+          <select name="categoryId" id="linkCategory"></select>
+        </label>
+        <label>Tags (comma separated)<input name="tags" placeholder="tag1, tag2" /></label>
+        <label>Notes<textarea name="notes" rows="3"></textarea></label>
+        <label><input type="checkbox" name="openInNewTab" checked /> Open in new tab</label>
+        <div class="row">
+          <button type="submit" id="saveLinkBtn">Save</button>
+          <button type="button" id="cancelLinkBtn">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" aria-live="assertive" hidden>
+    <span id="toastMsg"></span>
+    <button id="undoBtn">Undo</button>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

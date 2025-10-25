@@ -1,0 +1,49 @@
+{
+  "categories": [
+    { "id": "cat-1", "name": "Productivity" },
+    { "id": "cat-2", "name": "Learning" },
+    { "id": "cat-3", "name": "Reference" }
+  ],
+  "links": [
+    {
+      "id": "lnk-1",
+      "title": "MDN Web Docs",
+      "url": "https://developer.mozilla.org/",
+      "tags": ["javascript","reference"],
+      "notes": "Great reference for web APIs.",
+      "categoryId": "cat-3",
+      "createdAt": "2025-10-01T08:00:00Z",
+      "order": 0
+    },
+    {
+      "id": "lnk-2",
+      "title": "Stack Overflow",
+      "url": "https://stackoverflow.com/",
+      "tags": ["help","community"],
+      "notes": "Search for programming Q&A.",
+      "categoryId": "cat-3",
+      "createdAt": "2025-10-02T09:00:00Z",
+      "order": 0
+    },
+    {
+      "id": "lnk-3",
+      "title": "Todoist Guide",
+      "url": "https://todoist.com/guide",
+      "tags": ["productivity","tasks"],
+      "notes": "Articles about task management.",
+      "categoryId": "cat-1",
+      "createdAt": "2025-10-03T10:00:00Z",
+      "order": 0
+    },
+    {
+      "id": "lnk-4",
+      "title": "FreeCodeCamp",
+      "url": "https://www.freecodecamp.org/",
+      "tags": ["learning","courses"],
+      "notes": "Practice programming with exercises.",
+      "categoryId": "cat-2",
+      "createdAt": "2025-10-04T11:00:00Z",
+      "order": 0
+    }
+  ]
+}
